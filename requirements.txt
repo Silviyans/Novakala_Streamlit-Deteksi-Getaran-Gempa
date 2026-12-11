@@ -1,0 +1,10 @@
+streamlit>=1.37
+plotly>=5.20
+pandas>=2.0
+pyserial>=3.5
+gTTS>=2.5
+openpyxl>=3.1
+scikit-learn   # samakan versinya dengan Colab (lihat output sel "Simpan model")
+joblib
+numpy
+anthropic>=0.40   # opsional, hanya untuk tombol "Minta analisis AI"
