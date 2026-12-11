@@ -80,7 +80,7 @@ st.markdown("""
    Header tipis di atas berisi tombol » untuk membuka Pengaturan. */
 header[data-testid="stHeader"]{height:2.6rem !important;min-height:2.6rem !important;background:#f2f2f5 !important}
 [data-testid="stDecoration"], footer{display:none !important}
-iframe[title="streamlit_components.v1.iframe"], [data-testid="stIFrame"], .stIFrame, iframe[src*="/depan"]{
+iframe[title="streamlit_components.v1.iframe"], iframe[title="streamlit_components.v1.html"], [data-testid="stIFrame"], .stIFrame, iframe[src*="/depan"], iframe[srcdoc]{
   position:fixed !important;top:2.6rem !important;left:0 !important;right:0 !important;
   width:100vw !important;height:calc(100vh - 2.6rem) !important;border:0 !important;z-index:1 !important;display:block}
 section[data-testid="stSidebar"]{z-index:1000 !important;position:relative}
@@ -100,7 +100,12 @@ try:
 except Exception:
     host = "localhost"
 URL = f"http://{host}:{LAYAR_PORT}/"
-components.iframe(URL + "depan", height=800, scrolling=False)
+
+if host in ("localhost", "127.0.0.1"):
+    components.iframe(URL + "depan", height=800, scrolling=False)
+else:
+    html_content = (APP_DIR / "novakala_live.html").read_text(encoding="utf-8")
+    components.html(html_content, height=800, scrolling=False)
 
 # ---- sidebar: pengaturan (tersembunyi, buka dengan tanda » di kiri atas) ----
 with st.sidebar:
